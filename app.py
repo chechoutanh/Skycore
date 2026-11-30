@@ -22,7 +22,8 @@ st.set_page_config(page_title="SkyScore", page_icon="🔭", layout="wide")
 
 DATA = Path(__file__).parent / "data"
 EVENTS, OBS = DATA / "events.csv", DATA / "observations.csv"
-TOTAL_SESSIONS = "30+"  # shortcut: hand-entered total incl. sessions not yet in events.csv; drop once all are logged
+# shortcut: hand-entered totals incl. sessions not yet in events.csv; drop once all are logged
+TOTAL_SESSIONS, TOTAL_REACH, TOTAL_ATTENDANCE = "30+", "1,223+", "10,321+"
 PHOTOS = Path(__file__).parent / "photos"  # photos/<event_id>/*.jpg, made with `python -m skyscore.photos`
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -434,8 +435,8 @@ TEXT = {
         "tabs": ["🔭 Planner", "🌟 Our stargazing nights", "📝 Observing log", "ℹ️ About", "📖 Guide"],
         "nights_intro": "Public stargazing sessions run by our club: who came, where, and what we looked at.",
         "nights_events": "Sessions", "nights_events_help": "Sessions run by the clubs in total; {n} of them are logged in the app so far.", "nights_people": "Reached by the club", "nights_places": "Places",
-        "nights_people_help": "People who joined the club's own activities (approx.).",
-        "nights_crowd": "Total event attendance", "nights_crowd_help": "Everyone at the events, as reported by the organisers (approx.).",
+        "nights_people_help": "People who joined the clubs' own activities, all sessions (approx.); {n}+ in the logged sessions.",
+        "nights_crowd": "Total event attendance", "nights_crowd_help": "Everyone at the events, as reported by the organisers, all sessions (approx.); {n}+ in the logged sessions.",
         "nights_post": "📎 Read the club's post", "nights_window": " Suggested window: {w}.",
         "nights_used": "🔭 SkyScore was used to pick the time for this session.",
         "nights_people_one": "{n} participants",
@@ -553,8 +554,8 @@ TEXT = {
         "tabs": ["🔭 Lập lịch", "🌟 Những buổi ngắm sao", "📝 Nhật ký quan sát", "ℹ️ Giới thiệu", "📖 Hướng dẫn"],
         "nights_intro": "Các buổi ngắm sao cộng đồng do CLB tổ chức: ai đã tham gia, ở đâu, và đã quan sát gì.",
         "nights_events": "Số buổi", "nights_events_help": "Tổng số buổi các CLB đã tổ chức; {n} buổi đã được ghi vào app.", "nights_people": "Người CLB tiếp cận", "nights_places": "Số địa điểm",
-        "nights_people_help": "Số người tham gia trực tiếp hoạt động của CLB (ước tính).",
-        "nights_crowd": "Tổng người dự sự kiện", "nights_crowd_help": "Toàn bộ người dự sự kiện, theo số liệu ban tổ chức công bố (ước tính).",
+        "nights_people_help": "Số người tham gia trực tiếp hoạt động của CLB, tính mọi buổi (ước tính); {n}+ trong các buổi đã ghi.",
+        "nights_crowd": "Tổng người dự sự kiện", "nights_crowd_help": "Toàn bộ người dự sự kiện, theo số liệu ban tổ chức công bố, tính mọi buổi (ước tính); {n}+ trong các buổi đã ghi.",
         "nights_post": "📎 Xem bài đăng của CLB", "nights_window": " Khung giờ gợi ý: {w}.",
         "nights_used": "🔭 Buổi này đã dùng SkyScore để chọn giờ.",
         "nights_people_one": "{n} người tham gia",
@@ -738,8 +739,8 @@ with tab_nights:
     people, crowd = count("participants"), count("event_participants")
     a, b, c, d = st.columns(4)
     a.metric(T["nights_events"], TOTAL_SESSIONS, help=T["nights_events_help"].format(n=len(ev)))
-    b.metric(T["nights_people"], f"{int(people.sum())}+", help=T["nights_people_help"])
-    c.metric(T["nights_crowd"], f"{int(crowd.sum())}+", help=T["nights_crowd_help"])
+    b.metric(T["nights_people"], TOTAL_REACH, help=T["nights_people_help"].format(n=int(people.sum())))
+    c.metric(T["nights_crowd"], TOTAL_ATTENDANCE, help=T["nights_crowd_help"].format(n=int(crowd.sum())))
     d.metric(T["nights_places"], ev["site"].nunique())
     shown = 0
     for (_, e), n in zip(ev.iterrows(), people):
