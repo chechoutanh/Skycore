@@ -79,7 +79,7 @@ Results above: 20 events, archived Open-Meteo forecasts. Conditions were logged 
 
 ## Real-world use
 
-20 observing events have been logged by four astronomy clubs (some co-hosted with KOCUN Cần Thơ, SciLife TEAClub, NoVa (HSC) and CLB STEM THTH ĐHSP). SkyScore's forecast was saved and used to pick the time at 11 of them (`prediction_saved = yes`).
+The four astronomy clubs below have run 30+ observing sessions in total (some co-hosted with KOCUN Cần Thơ, SciLife TEAClub, NoVa (HSC) and CLB STEM THTH ĐHSP); 20 of them are logged in `data/` so far. SkyScore's forecast was saved and used to pick the time at 11 of the logged sessions (`prediction_saved = yes`).
 
 | Club | Since | Members | Events |
 |---|---|---|---|
