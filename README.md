@@ -3,7 +3,7 @@
 SkyScore answers one practical question every astronomy club asks: **"When tonight should we point the telescope at this target?"**
 It combines celestial mechanics (Astropy), live weather forecasts (Open-Meteo), a machine-learning estimate of atmospheric *seeing*, and a transparent multi-objective scoring function, then presents the result in a Streamlit dashboard.
 
-> **Project history.** Development started in [TODO: month/year]. The original repository was lost, so this repository is a rebuilt version; its commit history starts in November 2026.
+> **Project history.** Development started in February 2025. The original repository was lost, so this repository is a rebuilt version; its commit history starts in November 2026.
 
 ## Pipeline
 
@@ -134,4 +134,4 @@ docs/                       user guide, deploy guide, LaTeX report
 
 ## Acknowledgements
 
-[TODO: only with the advisor's permission] Advised by Dr. [Name], [title, institution].
+Advised by Dr. Nguyen Ngoc Duy.
