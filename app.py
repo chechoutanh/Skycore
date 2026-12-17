@@ -12,7 +12,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from skyscore.astro import TARGETS  # noqa: E402
-from skyscore.evaluation import add_predictions, evaluate, load_logs, session_midpoint  # noqa: E402
+from skyscore.evaluation import add_predictions, evaluate, independent_logs, load_logs, session_midpoint  # noqa: E402
 from skyscore.pipeline import build_table  # noqa: E402
 from skyscore.scoring import SEEING_BEST, SEEING_WORST, Weights, best_window, minmax, pareto_front, robust_best_hours  # noqa: E402
 from skyscore.seeing_model import train_default  # noqa: E402
@@ -438,7 +438,7 @@ TEXT = {
         "nights_people_help": "People who joined the clubs' own activities, all sessions (approx.); {n}+ in the logged sessions.",
         "nights_crowd": "Total event attendance", "nights_crowd_help": "Everyone at the events, as reported by the organisers, all sessions (approx.); {n}+ in the logged sessions.",
         "nights_post": "📎 Read the club's post", "nights_window": " Suggested window: {w}.",
-        "nights_used": "🔭 SkyScore was used to pick the time for this session.",
+        "nights_used": "🔭 SkyScore was used while planning this session.",
         "nights_people_one": "{n} participants",
         "nights_empty": "No photos yet. Put photos for a session in `photos/<event_id>/` "
         "(for example `photos/E01/`) with `python -m skyscore.photos <photo folder> E01`: "
@@ -491,6 +491,8 @@ TEXT = {
         "ev_note": "Based on **{events}** sessions / **{hours}** logged hours. Under ~20 sessions these numbers are mostly noise. "
         "The 'best hour' check only means something for nights where you logged several hours.",
         "ev_missing": "Not enough data yet",
+        "ev_none": "No accuracy figure yet. Conditions for sessions E01-E20 were estimated from memory, so they are not used. "
+        "New sessions logged on the spot will be.",
         "cmp_title": "Forecast vs what you saw",
         "cmp_help": "Each row is a logged hour. Bars far apart = the cloud forecast was wrong that night. "
         "Seeing and SkyScore's score are converted to the same 1–5 scale as your ratings so they can be compared side by side.",
@@ -557,7 +559,7 @@ TEXT = {
         "nights_people_help": "Số người tham gia trực tiếp hoạt động của CLB, tính mọi buổi (ước tính); {n}+ trong các buổi đã ghi.",
         "nights_crowd": "Tổng người dự sự kiện", "nights_crowd_help": "Toàn bộ người dự sự kiện, theo số liệu ban tổ chức công bố, tính mọi buổi (ước tính); {n}+ trong các buổi đã ghi.",
         "nights_post": "📎 Xem bài đăng của CLB", "nights_window": " Khung giờ gợi ý: {w}.",
-        "nights_used": "🔭 Buổi này đã dùng SkyScore để chọn giờ.",
+        "nights_used": "🔭 Buổi này có dùng SkyScore khi lên kế hoạch.",
         "nights_people_one": "{n} người tham gia",
         "nights_empty": "Chưa có ảnh. Đặt ảnh của mỗi buổi vào `photos/<mã buổi>/` "
         "(ví dụ `photos/E01/`) bằng lệnh `python -m skyscore.photos <thư mục ảnh> E01`: "
@@ -610,6 +612,8 @@ TEXT = {
         "ev_note": "Dựa trên **{events}** buổi / **{hours}** giờ đã ghi. Dưới ~20 buổi thì các con số này chủ yếu là nhiễu. "
         "Phép thử 'giờ tốt nhất' chỉ có ý nghĩa với những đêm bạn ghi nhiều giờ.",
         "ev_missing": "Chưa đủ dữ liệu",
+        "ev_none": "Chưa có số liệu độ chính xác. Điều kiện của các buổi E01-E20 được ước lượng theo trí nhớ nên không được dùng. "
+        "Các buổi mới ghi ngay tại chỗ sẽ được dùng.",
         "cmp_title": "Dự báo so với thực tế",
         "cmp_help": "Mỗi dòng là một giờ đã ghi. Hai cột cách xa nhau = đêm đó dự báo mây sai nhiều. "
         "Seeing và điểm SkyScore được quy về cùng thang 1–5 như đánh giá của bạn để đặt cạnh nhau so sánh.",
@@ -833,10 +837,12 @@ with tab_log:
 
     logs = load_logs(EVENTS, OBS)
     stamp = (EVENTS.stat().st_mtime, OBS.stat().st_mtime)
-    if st.button(T["log_eval"]):
+    if independent_logs(logs).empty:
+        st.info(T["ev_none"])
+    elif st.button(T["log_eval"]):
         try:
             with st.spinner(T["computing"]):
-                m = evaluate(predicted_logs(stamp, offline))
+                m = evaluate(independent_logs(predicted_logs(stamp, offline)))
         except Exception as e:  # network or bad rows: show it, keep the rest of the app usable
             st.error(T["log_eval_err"].format(e=e))
         else:

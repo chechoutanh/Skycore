@@ -30,6 +30,16 @@ from .weather import get_forecast
 SEEING_METHODS = {"fwhm_arcsec": False, "pickering_1_10": True, "scale_1_5": True}
 
 
+# Conditions for these events were estimated from memory (see data/README.md),
+# so they are kept as a record but never used to measure accuracy.
+RECALLED_EVENTS = frozenset(f"E{i:02d}" for i in range(1, 21))
+
+
+def independent_logs(df: pd.DataFrame) -> pd.DataFrame:
+    """Rows recorded during a session, i.e. usable for an accuracy check."""
+    return df[~df["event_id"].isin(RECALLED_EVENTS)]
+
+
 def session_midpoint(start: str, end: str) -> tuple[str, float]:
     """('19:00', '21:00') -> ('20:00', 2.0): the logs store a session as its midpoint plus its length.
 
@@ -150,7 +160,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--out", default="data/eval_hours.csv", help="per-hour predictions vs measurements")
     a = p.parse_args(argv)
 
-    df = add_predictions(load_logs(a.events, a.observations), train_default(), offline=a.offline)
+    logs = independent_logs(load_logs(a.events, a.observations))
+    if logs.empty:
+        print("No independent logs yet: E01-E20 were estimated from memory and are skipped.")
+        return
+    df = add_predictions(logs, train_default(), offline=a.offline)
     df.to_csv(a.out, index=False)
     for k, v in evaluate(df).items():
         print(f"{k:28s} {np.round(v, 3) if isinstance(v, float) else v}")

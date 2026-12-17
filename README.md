@@ -58,28 +58,21 @@ These numbers only show that the pipeline can recover the proxy; they are **not*
 
 ### Evaluation on real observing logs
 
-Measured seeing, cloud and observing quality from real club events are kept in [`data/`](data/README.md). For each logged hour, `skyscore.evaluation` rebuilds the forecast SkyScore would have made **before** the event (Open-Meteo forecast archive, not hindsight) and compares it with what was measured:
+**There is no accuracy result yet.** The 20 events in [`data/`](data/README.md) (E01-E20) have one row each. Their cloud, seeing and quality values were estimated from memory after the sessions. Those of E01-E12 were also revised several times in November 2026, in a direction that brought them closer to the forecast. They are not independent measurements, so they cannot show how accurate SkyScore is.
 
-```bash
-PYTHONPATH=src python -m skyscore.evaluation data/events.csv data/observations.csv
-```
+Earlier versions of this README reported a seeing rank correlation of 0.95 and a cloud error of 3.1 percentage points from these rows. **Those figures are withdrawn.** The rows stay in the repository as a record of the events, and the app leaves them out of its accuracy check.
 
-| Metric | SkyScore | Baseline |
-|---|---|---|
-| Seeing rank correlation (Spearman, 1–5 scale) | 0.95 | 0 (no skill) |
-| Seeing MAE, FWHM hours (″) | n/a (no FWHM measurements yet) | n/a |
-| Cloud MAE (%) | 3.1 | 23.3 (climatology) |
-| Observing rating at the recommended hour (1–5) | 3.43 | 3.43 (random logged hour) |
+The evaluation code still works and will be used on new logs. For each logged hour, `skyscore.evaluation` rebuilds the forecast SkyScore would have made before the event (Open-Meteo forecast archive) and compares it with what was recorded. New logs should:
 
-The baseline is climatology (always predict the average) because measurements of the same night are not available when the plan is made.
-
-Results above: 20 events, archived Open-Meteo forecasts. Conditions were logged once per event as a summary of the whole session (1–5.5 h), timed at its midpoint (e.g. 20:00 for 19:00–21:00; cloud estimated by eye, seeing on a 1–5 scale), and compared with the forecast averaged over the same session (`duration_h`). So there are 20 logged rows, one per night. Cloud is the clearest signal: the session-averaged forecast was within about 3 percentage points of what observers saw, against 23 points for guessing the average. Seeing ranks agree strongly with the model (Spearman 0.95, p < 0.001 on 20 nights), even though the model is still trained on proxy labels. **Caveats.** 20 nights is still a small sample, and both cloud and seeing were judged by eye; observers who had seen the forecast could be nudged toward it, so future logs should be filled in by someone who has not looked at the app. With one logged hour per event the recommended hour and a random hour are the same hour, so the rating row cannot show skill. Future logs should record every hour of an event, including bad ones.
+* be written during the session, by someone who has not seen the forecast;
+* have one row per hour, including cloudy hours;
+* stay unchanged afterwards, with any correction explained in `notes`.
 
 **To make the model scientifically meaningful**, replace the labels with real measurements, for example the club's own observing logs (estimated seeing from double-star splitting or star FWHM in images), merged with archived weather for the same hours, and call `SeeingModel.fit(X, y, label_source="club logs")`. With real labels, report the CV error against a persistence/climatology baseline.
 
 ## Real-world use
 
-The four astronomy clubs below have run 30+ observing sessions in total (some co-hosted with KOCUN Cần Thơ, SciLife TEAClub, NoVa (HSC) and CLB STEM THTH ĐHSP); 20 of them are logged in `data/` so far. SkyScore's forecast was saved and used to pick the time at 11 of the logged sessions (`prediction_saved = yes`).
+The four astronomy clubs below have run 30+ observing sessions in total (some co-hosted with KOCUN Cần Thơ, SciLife TEAClub, NoVa (HSC) and CLB STEM THTH ĐHSP); 20 of them are logged in `data/` so far. According to the author, SkyScore was used while planning 11 of them (`prediction_saved = yes`). A recommended window was written down for only 6 of those, and for E01 and E02 it does not match the observing time.
 
 | Club | Since | Members | Events |
 |---|---|---|---|
@@ -131,6 +124,10 @@ docs/                       user guide, deploy guide, LaTeX report
 
 * Weather: [Open-Meteo](https://open-meteo.com/) (free, no API key).
 * Ephemerides: [Astropy](https://www.astropy.org/).
+
+## AI assistance
+
+Claude (Anthropic) was used to help write and edit code, documentation and event entries in this repository. Commits made with it carry a `Co-Authored-By: Claude` line.
 
 ## Acknowledgements
 

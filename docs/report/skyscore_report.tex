@@ -261,34 +261,14 @@ Các con số trên chỉ cho thấy pipeline \emph{khôi phục được công 
 250\,hPa ($\approx 0{,}88$) phản ánh cách xây dựng nhãn giả lập.
 
 \subsection{Đánh giá trên nhật ký quan sát thực tế}
-Bốn CLB đã tổ chức hơn 30 buổi quan sát; 20 buổi đã được ghi nhật ký (dữ liệu trong \texttt{data/}). Với 20 buổi này, mô-đun
-\texttt{skyscore.evaluation} dựng lại dự báo mà SkyScore sẽ đưa ra \emph{trước} buổi quan sát
-(dự báo lưu trữ của Open-Meteo, không dùng dữ liệu hậu kiểm) rồi so với số đo. Mỗi buổi chỉ được
-ghi một dòng tóm tắt cả phiên (1--5,5 giờ), nên có tất cả 20 dòng; dự báo được lấy trung bình
-trên đúng khoảng thời gian đó. Mốc so sánh là \emph{climatology} (luôn đoán giá trị trung bình).
-\begin{table}[h]
-\centering
-\begin{tabular}{lcc}
-\toprule
-\textbf{Chỉ số} & \textbf{SkyScore} & \textbf{Mốc so sánh} \
-\midrule
-Tương quan hạng seeing (Spearman, thang 1--5) & $0{,}95$ & $0$ \
-Sai số tuyệt đối trung bình của mây (\%) & $3{,}1$ & $23{,}3$ \
-Điểm chất lượng tại giờ được đề xuất (1--5) & $3{,}43$ & $3{,}43$ \
-\bottomrule
-\end{tabular}
-\caption{Đánh giá trên 20 buổi quan sát thực tế.}
-\end{table}
+Bốn CLB đã tổ chức hơn 30 buổi quan sát; 20 buổi có trong \texttt{data/} (E01--E20), mỗi buổi một dòng.
+\textbf{Hiện chưa có kết quả về độ chính xác.} Mây, seeing và điểm chất lượng của 20 buổi này được ước lượng
+theo trí nhớ sau buổi quan sát; riêng E01--E12 còn bị chỉnh sửa nhiều lần trong tháng 11/2026 theo hướng gần với dự báo hơn,
+nên không phải số đo độc lập. Các con số ở bản báo cáo trước (tương quan seeing $0{,}95$, sai số mây $3{,}1$ điểm
+phần trăm) được rút lại.
 
-\paragraph{Diễn giải trung thực.}
-Mây là tín hiệu rõ nhất: dự báo trung bình theo phiên lệch khoảng 3 điểm phần trăm so với mắt
-quan sát, trong khi đoán trung bình lệch 23 điểm. Với seeing, tương quan hạng đạt $0{,}95$
-($p < 0{,}001$ trên 20 đêm), dù mô hình vẫn học từ nhãn giả lập.
-\textbf{Lưu ý:} 20 đêm vẫn là mẫu nhỏ, và cả mây lẫn seeing đều được ước lượng bằng mắt; người
-ghi đã xem dự báo có thể bị ảnh hưởng theo dự báo, nên các lần ghi sau cần do người chưa xem app
-thực hiện. Vì mỗi buổi chỉ có một dòng nên giờ được đề xuất và giờ ngẫu nhiên trùng nhau, do đó
-hàng điểm chất lượng không thể hiện kỹ năng. Các lần ghi sau cần ghi từng giờ, kể cả giờ xấu, và
-đo seeing bằng FWHM.
+Mô-đun \texttt{skyscore.evaluation} sẽ được dùng với nhật ký mới: ghi ngay trong buổi quan sát, theo từng giờ,
+do người chưa xem dự báo thực hiện.
 
 %=====================================================================
 \section{Kết quả minh hoạ}
