@@ -1,6 +1,10 @@
 # Observing logs
 
-Real measurements from club observing events, used by `python -m skyscore.evaluation data/events.csv data/observations.csv`.
+Logs from club observing events.
+
+> **E01-E20 are not measurements.** Their conditions were estimated from memory, and those of E01-E12 were revised afterwards. Do not use them, or the `eval_hours.csv` built from them, to judge SkyScore's accuracy. `prediction_saved = yes` (11 events) is the author's own confirmation; only 6 of those have a `recommended_window`, and the windows of E01 and E02 do not match the observing time.
+
+New logs are evaluated with `python -m skyscore.evaluation data/events.csv data/observations.csv`, which skips E01-E20.
 
 ## `events.csv`: one row per event
 
