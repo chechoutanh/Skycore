@@ -1,16 +1,16 @@
-# Night-sky palette: deep navy ground, one warm amber accent (observers use warm/red light to keep dark adaptation).
+# Night-sky palette: soft charcoal ground, muted text, one dim amber accent (observers use warm/red light to keep dark adaptation).
 [theme]
 base = "dark"
-primaryColor = "#e9b65c"
-backgroundColor = "#0b1020"
-secondaryBackgroundColor = "#141b30"
-textColor = "#e4e7f0"
-borderColor = "#263049"
-linkColor = "#e9b65c"
+primaryColor = "#c99a52"
+backgroundColor = "#13161d"
+secondaryBackgroundColor = "#1b1f29"
+textColor = "#cfd3dc"
+borderColor = "#2a2f3b"
+linkColor = "#c99a52"
 # Serif headings read like a star atlas / almanac; body stays the default sans for the dense forms and tables.
 headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&display=swap, serif"
 baseRadius = "0.5rem"
 
 [theme.sidebar]
-backgroundColor = "#0f1528"
-secondaryBackgroundColor = "#18203a"
+backgroundColor = "#171a22"
+secondaryBackgroundColor = "#1f2430"

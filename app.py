@@ -21,14 +21,14 @@ st.set_page_config(page_title="SkyScore", page_icon=":material/travel_explore:",
 # Palette lives in .streamlit/config.toml. Secondary buttons: outline that fills on hover (adapted from a Uiverse outline-fill button).
 st.html("""<style>
 [data-testid="stBaseButton-secondary"] {
-  border-color: #e9b65c80;
-  background: linear-gradient(#e9b65c, #e9b65c) left / 0% 100% no-repeat;
+  border-color: #c99a5280;
+  background: linear-gradient(#c99a52, #c99a52) left / 0% 100% no-repeat;
   transition: background-size .25s ease, color .25s ease, border-color .25s ease;
 }
 [data-testid="stBaseButton-secondary"]:hover, [data-testid="stBaseButton-secondary"]:focus-visible {
-  background-size: 100% 100%; border-color: #e9b65c; color: #0b1020;
+  background-size: 100% 100%; border-color: #c99a52; color: #13161d;
 }
-[data-testid="stBaseButton-secondary"]:hover p, [data-testid="stBaseButton-secondary"]:focus-visible p { color: #0b1020; }
+[data-testid="stBaseButton-secondary"]:hover p, [data-testid="stBaseButton-secondary"]:focus-visible p { color: #13161d; }
 @media (prefers-reduced-motion: reduce) { [data-testid="stBaseButton-secondary"] { transition: none; } }
 </style>""")
 
