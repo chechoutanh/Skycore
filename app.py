@@ -17,7 +17,20 @@ from skyscore.pipeline import build_table  # noqa: E402
 from skyscore.scoring import SEEING_BEST, SEEING_WORST, Weights, best_window, minmax, pareto_front, robust_best_hours  # noqa: E402
 from skyscore.seeing_model import train_default  # noqa: E402
 
-st.set_page_config(page_title="SkyScore", page_icon="🔭", layout="wide")
+st.set_page_config(page_title="SkyScore", page_icon=":material/travel_explore:", layout="wide")
+# Palette lives in .streamlit/config.toml. Secondary buttons: outline that fills on hover (adapted from a Uiverse outline-fill button).
+st.html("""<style>
+[data-testid="stBaseButton-secondary"] {
+  border-color: #e9b65c80;
+  background: linear-gradient(#e9b65c, #e9b65c) left / 0% 100% no-repeat;
+  transition: background-size .25s ease, color .25s ease, border-color .25s ease;
+}
+[data-testid="stBaseButton-secondary"]:hover, [data-testid="stBaseButton-secondary"]:focus-visible {
+  background-size: 100% 100%; border-color: #e9b65c; color: #0b1020;
+}
+[data-testid="stBaseButton-secondary"]:hover p, [data-testid="stBaseButton-secondary"]:focus-visible p { color: #0b1020; }
+@media (prefers-reduced-motion: reduce) { [data-testid="stBaseButton-secondary"] { transition: none; } }
+</style>""")
 
 
 DATA = Path(__file__).parent / "data"
@@ -120,12 +133,12 @@ and is accurate to a fraction of a degree.
 
 **4. Mark each remaining hour on four things**, each from 0 (bad) to 1 (good):
 
-| | Criterion | What it means in plain words | Where the data comes from |
-|---|---|---|---|
-| 🌌 | **Height in sky** | The higher the target, the less air you look through, so it looks sharper and brighter. Overhead = 1, halfway up (30°) = 0.5. | Calculated (Astropy) |
-| 🌙 | **Moon darkness** | A bright Moon lights up the sky like a street lamp and washes out faint objects. It hurts most when it is full, up, and close to your target. A new Moon or a Moon below the horizon = 1. | Calculated (Astropy) |
-| ☁️ | **Clear sky** | Clouds block everything. No cloud = 1, fully overcast = 0. | Weather forecast (Open-Meteo, free) |
-| ✨ | **Steady air (seeing)** | Even on a clear night, moving air makes stars "boil" and twinkle, so details blur. Steady air matters most for planets and the Moon. | Predicted by a machine-learning model from the forecast |
+| Criterion | What it means in plain words | Where the data comes from |
+|---|---|---|
+| **Height in sky** | The higher the target, the less air you look through, so it looks sharper and brighter. Overhead = 1, halfway up (30°) = 0.5. | Calculated (Astropy) |
+| **Moon darkness** | A bright Moon lights up the sky like a street lamp and washes out faint objects. It hurts most when it is full, up, and close to your target. A new Moon or a Moon below the horizon = 1. | Calculated (Astropy) |
+| **Clear sky** | Clouds block everything. No cloud = 1, fully overcast = 0. | Weather forecast (Open-Meteo, free) |
+| **Steady air (seeing)** | Even on a clear night, moving air makes stars "boil" and twinkle, so details blur. Steady air matters most for planets and the Moon. | Predicted by a machine-learning model from the forecast |
 
 **5. Add the marks up, with your priorities.** Not every goal cares about the same things, so each criterion has a weight
 (how much it counts). Picking **What do you want to observe?** sets the weights for you:
@@ -161,12 +174,12 @@ As a rule of thumb: **above 0.7 is good, 0.5–0.7 is fair, below 0.5 is poor.**
 
 #### How we check it is right
 
-After each session the club writes down in the **📝 Observing log** tab what the sky was really like (cloud, seeing, an overall 1–5 rating).
+After each session the club writes down in the **Observing log** tab what the sky was really like (cloud, seeing, an overall 1–5 rating).
 SkyScore then replays the forecast it *would have had before* that night (an archived forecast, not hindsight)
 and compares. It is judged against a simple baseline, "always guess the average", so we can tell real skill from luck.
 Around 20–30 sessions are needed before the numbers mean much.
 
-> ⚠️ **Honest limits.** The seeing model has not yet learned from real measurements: it was trained on a physics-based
+> **Honest limits.** The seeing model has not yet learned from real measurements: it was trained on a physics-based
 > *estimate* of seeing, so its seeing numbers are an educated guess. Cloud comes from a real forecast and is the most
 > reliable part. Light pollution, local obstacles and dew on the optics are not included.
 """
@@ -238,12 +251,12 @@ và chính xác đến từng phần nhỏ của một độ.
 
 **4. Chấm mỗi giờ còn lại theo bốn tiêu chí**, mỗi tiêu chí từ 0 (xấu) đến 1 (tốt):
 
-| | Tiêu chí | Nói đơn giản | Dữ liệu lấy từ đâu |
-|---|---|---|---|
-| 🌌 | **Độ cao** | Mục tiêu càng cao thì càng ít lớp không khí cản, nên nhìn rõ và sáng hơn. Ở đỉnh đầu = 1, ở lưng chừng (30°) = 0,5. | Tính toán (Astropy) |
-| 🌙 | **Trăng tối** | Trăng sáng giống như đèn đường, làm cả bầu trời sáng lên và "nuốt" mất các vật mờ. Hại nhất khi trăng tròn, đang ở trên trời và nằm gần mục tiêu. Trăng non hoặc trăng đã lặn = 1. | Tính toán (Astropy) |
-| ☁️ | **Trời quang** | Mây che thì không thấy gì. Không mây = 1, mây kín trời = 0. | Dự báo thời tiết (Open-Meteo, miễn phí) |
-| ✨ | **Khí quyển ổn định (seeing)** | Kể cả khi trời quang, không khí chuyển động làm sao "sôi" và lấp lánh, chi tiết bị nhoè. Quan trọng nhất khi xem hành tinh và Mặt Trăng. | Mô hình học máy dự đoán từ dự báo thời tiết |
+| Tiêu chí | Nói đơn giản | Dữ liệu lấy từ đâu |
+|---|---|---|
+| **Độ cao** | Mục tiêu càng cao thì càng ít lớp không khí cản, nên nhìn rõ và sáng hơn. Ở đỉnh đầu = 1, ở lưng chừng (30°) = 0,5. | Tính toán (Astropy) |
+| **Trăng tối** | Trăng sáng giống như đèn đường, làm cả bầu trời sáng lên và "nuốt" mất các vật mờ. Hại nhất khi trăng tròn, đang ở trên trời và nằm gần mục tiêu. Trăng non hoặc trăng đã lặn = 1. | Tính toán (Astropy) |
+| **Trời quang** | Mây che thì không thấy gì. Không mây = 1, mây kín trời = 0. | Dự báo thời tiết (Open-Meteo, miễn phí) |
+| **Khí quyển ổn định (seeing)** | Kể cả khi trời quang, không khí chuyển động làm sao "sôi" và lấp lánh, chi tiết bị nhoè. Quan trọng nhất khi xem hành tinh và Mặt Trăng. | Mô hình học máy dự đoán từ dự báo thời tiết |
 
 **5. Cộng điểm theo ưu tiên của bạn.** Mỗi mục đích quan tâm những thứ khác nhau, nên mỗi tiêu chí có một trọng số
 (mức độ quan trọng). Chọn **Bạn muốn quan sát gì?** là ứng dụng tự đặt trọng số:
@@ -279,12 +292,12 @@ Quy ước dễ nhớ: **trên 0,7 là tốt, 0,5–0,7 là tạm được, dư�
 
 #### Làm sao biết SkyScore đúng hay sai
 
-Sau mỗi buổi, CLB ghi lại trong tab **📝 Nhật ký quan sát** bầu trời thực tế ra sao (mây, seeing, điểm chung 1–5).
+Sau mỗi buổi, CLB ghi lại trong tab **Nhật ký quan sát** bầu trời thực tế ra sao (mây, seeing, điểm chung 1–5).
 SkyScore sau đó dựng lại dự báo mà nó *lẽ ra đã có trước* đêm đó (dự báo lưu trữ, không phải "biết trước kết quả")
 rồi so sánh. Nó được so với một cách đoán đơn giản, "lúc nào cũng đoán bằng mức trung bình", để phân biệt giỏi thật với may mắn.
 Cần khoảng 20–30 buổi thì các con số mới có ý nghĩa.
 
-> ⚠️ **Giới hạn cần biết.** Mô hình seeing chưa được học từ số đo thật: nó được huấn luyện trên một *ước lượng*
+> **Giới hạn cần biết.** Mô hình seeing chưa được học từ số đo thật: nó được huấn luyện trên một *ước lượng*
 > seeing theo công thức vật lý, nên con số seeing chỉ là phỏng đoán có cơ sở. Mây lấy từ dự báo thật và là phần
 > đáng tin nhất. Ô nhiễm ánh sáng, vật cản tại chỗ và hơi sương đọng trên kính chưa được tính đến.
 """
@@ -357,7 +370,7 @@ the app normalizes them. Examples:
 
 **Window length** is how many consecutive hours you plan to observe.
 
-**3. Read the results (🔭 Planner tab)**
+**3. Read the results (Planner tab)**
 
 * **Best window**: when to observe, in local time. Grey bands on the charts are hours when the target is not observable.
 * **Mean score**: mean score of that window (0–1). Above ~0.7 is good.
@@ -400,7 +413,7 @@ Muốn chỉnh kỹ hơn? Mở **Tinh chỉnh trọng số (nâng cao)** và ké
 
 **Độ dài cửa sổ** là số giờ liên tiếp bạn định quan sát.
 
-**3. Đọc kết quả (tab 🔭 Lập lịch)**
+**3. Đọc kết quả (tab Lập lịch)**
 
 * **Cửa sổ tốt nhất**: khung giờ nên quan sát, theo giờ địa phương. Vùng tô xám trên biểu đồ là những giờ không quan sát được.
 * **Điểm trung bình**: điểm trung bình của khung giờ đó (0–1). Trên ~0.7 là tốt.
@@ -432,21 +445,21 @@ TEXT = {
         "w_cloud": "Clear sky",
         "w_see": "Steady air (seeing)",
         "window": "Window length (h)",
-        "tabs": ["🔭 Planner", "🌟 Our stargazing nights", "📝 Observing log", "ℹ️ About", "📖 Guide"],
+        "tabs": ["Planner", "Our stargazing nights", "Observing log", "About", "Guide"],
         "nights_intro": "Public stargazing sessions run by our club: who came, where, and what we looked at.",
         "nights_events": "Sessions", "nights_events_help": "Sessions run by the clubs in total; {n} of them are logged in the app so far.", "nights_people": "Reached by the club", "nights_places": "Places",
         "nights_people_help": "People who joined the clubs' own activities, all sessions (approx.); {n}+ in the logged sessions.",
         "nights_crowd": "Total event attendance", "nights_crowd_help": "Everyone at the events, as reported by the organisers, all sessions (approx.); {n}+ in the logged sessions.",
-        "nights_post": "📎 Read the club's post", "nights_window": " Suggested window: {w}.",
-        "nights_used": "🔭 SkyScore was used while planning this session.",
+        "nights_post": "Read the club's post", "nights_window": " Suggested window: {w}.",
+        "nights_used": "SkyScore was used while planning this session.",
         "nights_people_one": "{n} participants",
         "nights_empty": "No photos yet. Put photos for a session in `photos/<event_id>/` "
         "(for example `photos/E01/`) with `python -m skyscore.photos <photo folder> E01`: "
         "it shrinks them and removes GPS location.",
         "log_intro": "After each session, note how the sky **really** was. With 20–30 sessions we can measure how accurate SkyScore is. "
         "Log bad hours too (clouds, blurry stars): they matter just as much.",
-        "log_pw": "🔒 Owner password", "log_pw_bad": "Wrong password.",
-        "log_no_pw": "🔒 Saved entries are private. To view them, the owner sets `log_password` in `.streamlit/secrets.toml` "
+        "log_pw": "Owner password", "log_pw_bad": "Wrong password.",
+        "log_no_pw": "Saved entries are private. To view them, the owner sets `log_password` in `.streamlit/secrets.toml` "
         "(or in the app's Secrets on Streamlit Cloud).",
         "f": {
             "sec_event": "#### 1. About the session",
@@ -477,12 +490,12 @@ TEXT = {
         "log_quality": "Overall, how good was it?", "log_quality_help": "1 = useless · 5 = excellent",
         "log_cloud": "Sky covered by cloud (%)",
         "log_wind": "Wind", "wind": {"calm": "Calm", "light": "Light", "strong": "Strong (shook the telescope)"},
-        "log_notes": "Notes (optional)", "log_submit": "💾 Save this entry",
+        "log_notes": "Notes (optional)", "log_submit": "Save this entry",
         "log_saved": "Saved to session {eid}. Logging another time block of the same session? Keep the details, change the times and save again.",
         "log_cloud_warn": "Note: on a hosted app (e.g. Streamlit Cloud) saved entries can disappear on restart. Download the CSV files below to keep them.",
-        "log_table": "🔒 Saved entries ({n}), owner only",
-        "log_dl_events": "⬇️ events.csv", "log_dl_obs": "⬇️ observations.csv",
-        "log_eval": "📊 How accurate is SkyScore so far?",
+        "log_table": "Saved entries ({n}), owner only",
+        "log_dl_events": "Download events.csv", "log_dl_obs": "Download observations.csv",
+        "log_eval": "How accurate is SkyScore so far?",
         "log_eval_err": "Could not evaluate: {e}",
         "ev_rating": "Real rating at SkyScore's best hour", "ev_rating_delta": "{d:+.2f} vs a random logged hour",
         "ev_cloud": "Cloud forecast error", "ev_cloud_delta": "{d:+.0f} pts vs guessing the average",
@@ -499,7 +512,7 @@ TEXT = {
         "cmp_cols": {"hour": "Session", "date": "Date", "site": "Place", "cloud_f": "Cloud forecast", "cloud_o": "Cloud seen",
                      "see_f": "Seeing forecast", "see_o": "Seeing seen", "q_f": "SkyScore score", "q_o": "Your rating"},
         "intro": INTRO_EN,
-        "intro_tech_title": "🔬 For the curious: the exact formulas",
+        "intro_tech_title": "For the curious: the exact formulas",
         "intro_tech": INTRO_TECH_EN,
         "guide": GUIDE_EN,
         "zero_weights": "Set at least one weight above 0.",
@@ -517,10 +530,10 @@ TEXT = {
         "pareto": "Other good hours to consider (trade-offs)",
         "pareto_help": "Each hour below is **unbeatable in at least one way**: no other hour is better on everything at once. "
         "Use it if your priorities differ from the sliders: e.g. pick the hour that is best for *Clear sky* if clouds worry you most. "
-        "⭐ = inside the recommended window.",
+        "✓ = inside the recommended window.",
         "col_time": "Time", "col_score": "Score", "col_alt": "Height in sky", "col_cloud": "Clouds",
         "col_seeing": "Seeing", "col_moon": "Moon darkness", "col_best": "Best hour for", "mix": "Good balance",
-        "verdict": "👉 **Go out {start} – {end}.** Conditions look **{q}** (score {s:.2f} / 1).",
+        "verdict": "**Go out {start} – {end}.** Conditions look **{q}** (score {s:.2f} / 1).",
         "quality": ["poor", "fair", "good"],
         "goal": "What do you want to observe?",
         "goal_help": "Picks sensible weights for you. Fine-tune them below if you like.",
@@ -535,7 +548,7 @@ TEXT = {
         "lat_help": "Right-click a spot in Google Maps to copy its coordinates.",
         "window_help": "How many hours in a row you plan to observe.",
         "raw": "Raw table",
-        "save": "💾 Save tonight's predictions (CSV)",
+        "save": "Save tonight's predictions (CSV)",
         "info": "Weather: **{ws}** · Seeing labels: **{ls}** · CV MAE {mae:.2f}″, R² {r2:.2f}. "
         "Seeing model trained on proxy labels unless replaced with real observing logs.",
     },
@@ -553,21 +566,21 @@ TEXT = {
         "w_cloud": "Trời quang",
         "w_see": "Khí quyển ổn định (seeing)",
         "window": "Độ dài cửa sổ (giờ)",
-        "tabs": ["🔭 Lập lịch", "🌟 Những buổi ngắm sao", "📝 Nhật ký quan sát", "ℹ️ Giới thiệu", "📖 Hướng dẫn"],
+        "tabs": ["Lập lịch", "Những buổi ngắm sao", "Nhật ký quan sát", "Giới thiệu", "Hướng dẫn"],
         "nights_intro": "Các buổi ngắm sao cộng đồng do CLB tổ chức: ai đã tham gia, ở đâu, và đã quan sát gì.",
         "nights_events": "Số buổi", "nights_events_help": "Tổng số buổi các CLB đã tổ chức; {n} buổi đã được ghi vào app.", "nights_people": "Người CLB tiếp cận", "nights_places": "Số địa điểm",
         "nights_people_help": "Số người tham gia trực tiếp hoạt động của CLB, tính mọi buổi (ước tính); {n}+ trong các buổi đã ghi.",
         "nights_crowd": "Tổng người dự sự kiện", "nights_crowd_help": "Toàn bộ người dự sự kiện, theo số liệu ban tổ chức công bố, tính mọi buổi (ước tính); {n}+ trong các buổi đã ghi.",
-        "nights_post": "📎 Xem bài đăng của CLB", "nights_window": " Khung giờ gợi ý: {w}.",
-        "nights_used": "🔭 Buổi này có dùng SkyScore khi lên kế hoạch.",
+        "nights_post": "Xem bài đăng của CLB", "nights_window": " Khung giờ gợi ý: {w}.",
+        "nights_used": "Buổi này có dùng SkyScore khi lên kế hoạch.",
         "nights_people_one": "{n} người tham gia",
         "nights_empty": "Chưa có ảnh. Đặt ảnh của mỗi buổi vào `photos/<mã buổi>/` "
         "(ví dụ `photos/E01/`) bằng lệnh `python -m skyscore.photos <thư mục ảnh> E01`: "
         "lệnh này giảm dung lượng và xoá vị trí GPS trong ảnh.",
         "log_intro": "Sau mỗi buổi, ghi lại bầu trời **thực tế** ra sao. Có khoảng 20–30 buổi là đo được SkyScore chuẩn đến đâu. "
         "Hãy ghi cả những giờ xấu (mây, sao nhoè): chúng quan trọng không kém.",
-        "log_pw": "🔒 Mật khẩu chủ sở hữu", "log_pw_bad": "Sai mật khẩu.",
-        "log_no_pw": "🔒 Dữ liệu đã lưu là riêng tư. Để xem, chủ sở hữu đặt `log_password` trong `.streamlit/secrets.toml` "
+        "log_pw": "Mật khẩu chủ sở hữu", "log_pw_bad": "Sai mật khẩu.",
+        "log_no_pw": "Dữ liệu đã lưu là riêng tư. Để xem, chủ sở hữu đặt `log_password` trong `.streamlit/secrets.toml` "
         "(hoặc mục Secrets của app trên Streamlit Cloud).",
         "f": {
             "sec_event": "#### 1. Thông tin buổi",
@@ -598,12 +611,12 @@ TEXT = {
         "log_quality": "Đánh giá chung buổi quan sát", "log_quality_help": "1 = không xem được gì · 5 = tuyệt vời",
         "log_cloud": "Phần trời bị mây che (%)",
         "log_wind": "Gió", "wind": {"calm": "Lặng", "light": "Nhẹ", "strong": "Mạnh (làm rung kính)"},
-        "log_notes": "Ghi chú (không bắt buộc)", "log_submit": "💾 Lưu mục này",
+        "log_notes": "Ghi chú (không bắt buộc)", "log_submit": "Lưu mục này",
         "log_saved": "Đã lưu vào buổi {eid}. Muốn ghi thêm khung giờ khác của cùng buổi? Giữ nguyên thông tin, đổi giờ rồi lưu tiếp.",
         "log_cloud_warn": "Lưu ý: nếu app chạy trên máy chủ (ví dụ Streamlit Cloud), dữ liệu đã lưu có thể mất khi khởi động lại. Hãy tải các file CSV bên dưới để giữ lại.",
-        "log_table": "🔒 Dữ liệu đã lưu ({n} mục), chỉ chủ sở hữu",
-        "log_dl_events": "⬇️ events.csv", "log_dl_obs": "⬇️ observations.csv",
-        "log_eval": "📊 SkyScore chuẩn đến đâu?",
+        "log_table": "Dữ liệu đã lưu ({n} mục), chỉ chủ sở hữu",
+        "log_dl_events": "Tải events.csv", "log_dl_obs": "Tải observations.csv",
+        "log_eval": "SkyScore chuẩn đến đâu?",
         "log_eval_err": "Không đánh giá được: {e}",
         "ev_rating": "Điểm thực tế ở giờ SkyScore chọn", "ev_rating_delta": "{d:+.2f} so với một giờ bất kỳ",
         "ev_cloud": "Sai số dự báo mây", "ev_cloud_delta": "{d:+.0f} điểm so với đoán trung bình",
@@ -620,7 +633,7 @@ TEXT = {
         "cmp_cols": {"hour": "Buổi", "date": "Ngày", "site": "Địa điểm", "cloud_f": "Mây dự báo", "cloud_o": "Mây thực tế",
                      "see_f": "Seeing dự báo", "see_o": "Seeing thực tế", "q_f": "Điểm SkyScore", "q_o": "Bạn đánh giá"},
         "intro": INTRO_VI,
-        "intro_tech_title": "🔬 Dành cho người tò mò: công thức chi tiết",
+        "intro_tech_title": "Dành cho người tò mò: công thức chi tiết",
         "intro_tech": INTRO_TECH_VI,
         "guide": GUIDE_VI,
         "zero_weights": "Hãy đặt ít nhất một trọng số lớn hơn 0.",
@@ -638,10 +651,10 @@ TEXT = {
         "pareto": "Các giờ tốt khác đáng cân nhắc (đánh đổi)",
         "pareto_help": "Mỗi giờ dưới đây **không thể bị vượt mặt ở ít nhất một mặt**: không có giờ nào khác tốt hơn ở mọi tiêu chí cùng lúc. "
         "Dùng bảng này nếu ưu tiên của bạn khác với thanh trượt: ví dụ lo mây nhất thì chọn giờ tốt nhất cho *Trời quang*. "
-        "⭐ = nằm trong khung giờ được khuyến nghị.",
+        "✓ = nằm trong khung giờ được khuyến nghị.",
         "col_time": "Giờ", "col_score": "Điểm", "col_alt": "Độ cao", "col_cloud": "Mây",
         "col_seeing": "Seeing", "col_moon": "Trăng tối", "col_best": "Tốt nhất về", "mix": "Cân bằng tốt",
-        "verdict": "👉 **Nên quan sát từ {start} – {end}.** Điều kiện **{q}** (điểm {s:.2f} / 1).",
+        "verdict": "**Nên quan sát từ {start} – {end}.** Điều kiện **{q}** (điểm {s:.2f} / 1).",
         "quality": ["kém", "tạm được", "tốt"],
         "goal": "Bạn muốn quan sát gì?",
         "goal_help": "Tự chọn trọng số phù hợp. Có thể tinh chỉnh bên dưới.",
@@ -656,7 +669,7 @@ TEXT = {
         "lat_help": "Nhấp chuột phải trên Google Maps để lấy toạ độ.",
         "window_help": "Số giờ liên tiếp bạn định quan sát.",
         "raw": "Bảng dữ liệu thô",
-        "save": "💾 Lưu dữ liệu dự đoán đêm nay (CSV)",
+        "save": "Lưu dữ liệu dự đoán đêm nay (CSV)",
         "info": "Thời tiết: **{ws}** · Nhãn seeing: **{ls}** · CV MAE {mae:.2f}″, R² {r2:.2f}. "
         "Mô hình seeing học từ nhãn giả lập cho tới khi được thay bằng nhật ký quan sát thật.",
     },
@@ -690,11 +703,12 @@ def sync_date():
 
 
 with st.sidebar:
-    lang = st.radio(
-        "🌐 Language / Ngôn ngữ",
+    lang = st.segmented_control(
+        "Language / Ngôn ngữ",
         ["en", "vi"],
+        default="en",
+        required=True,
         format_func={"en": "English", "vi": "Tiếng Việt"}.get,
-        horizontal=True,
     )
     T = TEXT[lang]
 
@@ -722,7 +736,7 @@ with st.sidebar:
         w_cloud = st.slider(T["w_cloud"], 0.0, 1.0, step=0.05, key="w_cloud")
         w_see = st.slider(T["w_see"], 0.0, 1.0, step=0.05, key="w_see", help=T["seeing_help"])
 
-st.title("🔭 SkyScore")
+st.title("SkyScore")
 st.caption(T["caption"])
 
 tab_plan, tab_nights, tab_log, tab_intro, tab_guide = st.tabs(T["tabs"])
@@ -759,7 +773,7 @@ with tab_nights:
         looked_at = ", ".join(x for x in (e["target"], e["other_targets"]) if isinstance(x, str) and x.strip())
         facts = [e["date"], e["site"] if has_name else None, e["club"],
                  T["nights_people_one"].format(n=e["participants"]) if pd.notna(n) else None,
-                 f"🔭 {looked_at}" if looked_at else None]
+                 looked_at if looked_at else None]
         st.caption(" · ".join(str(x) for x in facts if isinstance(x, str) and x))
         url = e.get("source_url")
         if isinstance(url, str) and url.startswith("https://"):
@@ -793,8 +807,8 @@ with tab_log:
         a, b = st.columns(2)
         people = a.text_input(F["participants"], placeholder="30", help=F["participants_help"])
         crowd = b.text_input(F["event_participants"], placeholder="300+", help=F["event_participants_help"])
-        saved = a.radio(F["prediction_saved"], ["yes", "no"], index=1, format_func=F["yesno"].get, horizontal=True,
-                        help=F["prediction_saved_help"])
+        saved = a.segmented_control(F["prediction_saved"], ["yes", "no"], default="no", required=True,
+                                    format_func=F["yesno"].get, help=F["prediction_saved_help"])
         window_txt = b.text_input(F["recommended_window"], placeholder="20:00-23:00")
         url = st.text_input(F["source_url"], placeholder="https://www.facebook.com/...")
 
@@ -807,7 +821,7 @@ with tab_log:
         cloud = a.slider(T["log_cloud"], 0, 100, 0, 5)
         quality = b.slider(T["log_quality"], 1.0, 5.0, 3.0, 0.1, help=T["log_quality_help"])
         transparency = a.text_input(F["transparency"], help=F["transparency_help"])
-        wind = b.radio(T["log_wind"], list(T["wind"]), format_func=T["wind"].get, horizontal=True)
+        wind = b.segmented_control(T["log_wind"], list(T["wind"]), default="calm", required=True, format_func=T["wind"].get)
         notes = st.text_input(T["log_notes"])
         submitted = st.form_submit_button(T["log_submit"], type="primary")
     if submitted:
@@ -906,14 +920,15 @@ with tab_plan:
         st.stop()
 
     if target == "Sun":
-        st.warning("⚠️ " + T["sun_warning"])
+        st.warning(T["sun_warning"])
     weights = Weights(w_alt, w_moon, w_cloud, w_see)
     with st.spinner(T["computing"]):
         df, meta = build_table(lat, lon, target, pd.Timestamp(date), weights, offline, get_model())
     to_local = pd.Timedelta(hours=tz)
     labels = [f"{t + to_local:%H:%M}" for t in df.index]
 
-    c1, c2, c3 = st.columns(3)
+    answer = st.container(border=True)  # the one card on the page: tonight's answer
+    c1, c2, c3 = answer.columns(3)
     if df["observable"].any():
         start, end, mean_s = best_window(df, window)
         c1.metric(T["best"], f"{start + to_local:%H:%M} – {end + to_local + pd.Timedelta(hours=1):%H:%M}")
@@ -922,7 +937,7 @@ with tab_plan:
         c3.metric(T["robust"], f"{freq.max():.0%}", help=T["robust_help"])
         q = T["quality"][int(mean_s >= 0.5) + int(mean_s >= 0.7)]
         span = f"{start + to_local:%H:%M}", f"{end + to_local + pd.Timedelta(hours=1):%H:%M}"
-        st.success(T["verdict"].format(start=span[0], end=span[1], q=q, s=mean_s))
+        answer.success(T["verdict"].format(start=span[0], end=span[1], q=q, s=mean_s))
     else:
         c1.error(T["never"])
 
@@ -948,7 +963,7 @@ with tab_plan:
             pct = st.column_config.ProgressColumn(min_value=0, max_value=1, format="%.2f")
             st.dataframe(
                 pd.DataFrame({
-                    T["col_time"]: [("⭐ " if w else "") + f"{t + to_local:%H:%M}" for t, w in zip(pf.index, in_win)],
+                    T["col_time"]: [("✓ " if w else "") + f"{t + to_local:%H:%M}" for t, w in zip(pf.index, in_win)],
                     T["col_score"]: pf["score"].to_numpy(),
                     T["col_best"]: [", ".join(T["names"][c] for c in crit if r[c]) or T["mix"] for _, r in is_best.iterrows()],
                     T["col_alt"]: pf["target_alt"].to_numpy(),
